@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barramentos de Computador - Infográfico</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #4a5568;
+        }
+        
+        .header h1 {
+            font-size: 2.5em;
+            color: #2d3748;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2em;
+            color: #4a5568;
+        }
+        
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border-top: 5px solid;
+        }
+        
+        .card.blue { border-top-color: #3182ce; }
+        .card.purple { border-top-color: #805ad5; }
+        .card.green { border-top-color: #38a169; }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        
+        .icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        
+        .icon.blue { background: #bee3f8; }
+        .icon.purple { background: #d6bcfa; }
+        .icon.green { background: #9ae6b4; }
+        
+        .card-header h2 {
+            font-size: 1.5em;
+            color: #2d3748;
+        }
+        
+        .card-content {
+            color: #4a5568;
+        }
+        
+        .card-section {
+            margin-bottom: 15px;
+        }
+        
+        .card-section h3 {
+            font-size: 1em;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .card.blue h3 { color: #2c5282; }
+        .card.purple h3 { color: #553c9a; }
+        .card.green h3 { color: #276749; }
+        
+        .card-section p {
+            font-size: 0.9em;
+            line-height: 1.7;
+        }
+        
+        .architecture {
+            background: #f7fafc;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .architecture h2 {
+            text-align: center;
+            font-size: 2em;
+            color: #2d3748;
+            margin-bottom: 30px;
+        }
+        
+        .processor {
+            background: linear-gradient(135deg, #f6ad55 0%, #fc8181 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            margin: 0 auto 40px;
+            max-width: 300px;
+            box-shadow: 0 8px 20px rgba(252, 129, 129, 0.3);
+        }
+        
+        .processor-icon {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        
+        .processor h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+        
+        .processor p {
+            font-size: 0.9em;
+            opacity: 0.95;
+        }
+        
+        .flows {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .flow-box {
+            border-radius: 10px;
+            padding: 20px;
+            border: 3px solid;
+        }
+        
+        .flow-box.blue { 
+            background: #ebf8ff; 
+            border-color: #90cdf4;
+        }
+        
+        .flow-box.purple { 
+            background: #faf5ff; 
+            border-color: #b794f4;
+        }
+        
+        .flow-box.green { 
+            background: #f0fff4; 
+            border-color: #9ae6b4;
+        }
+        
+        .flow-box h3 {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .flow-box.blue h3 { color: #2c5282; }
+        .flow-box.purple h3 { color: #553c9a; }
+        .flow-box.green h3 { color: #276749; }
+        
+        .flow-box p {
+            font-size: 0.85em;
+            color: #2d3748;
+            margin-bottom: 5px;
+            line-height: 1.6;
+        }
+        
+        .concepts {
+            background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+            color: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .concepts h2 {
+            text-align: center;
+            font-size: 1.8em;
+            margin-bottom: 25px;
+        }
+        
+        .concepts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .concept-item {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 10px;
+        }
+        
+        .concept-item h4 {
+            font-size: 1.1em;
+            margin-bottom: 10px;
+        }
+        
+        .concept-item p {
+            font-size: 0.9em;
+            opacity: 0.95;
+        }
+        
+        .references {
+            background: #f7fafc;
+            border-radius: 12px;
+            padding: 30px;
+            border: 2px solid #e2e8f0;
+        }
+        
+        .references h2 {
+            font-size: 1.8em;
+            color: #2d3748;
+            margin-bottom: 20px;
+        }
+        
+        .ref-section {
+            margin-bottom: 20px;
+        }
+        
+        .ref-section h3 {
+            font-size: 1.1em;
+            color: #2c5282;
+            margin-bottom: 10px;
+        }
+        
+        .references ul {
+            list-style-position: inside;
+            color: #4a5568;
+        }
+        
+        .references li {
+            font-size: 0.85em;
+            margin-bottom: 8px;
+            line-height: 1.6;
+            padding-left: 10px;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #e2e8f0;
+            color: #718096;
+        }
+        
+        .footer p {
+            margin: 5px 0;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Barramentos de Computador</h1>
+            <p>Memória Dual Channel - USB - Ethernet</p>
+        </div>
+
+        <div class="cards-container">
+            <div class="card blue">
+                <div class="card-header">
+                    <div class="icon blue">💾</div>
+                    <h2>Memória Dual Channel</h2>
+                </div>
+                <div class="card-content">
+                    <div class="card-section">
+                        <h3>Para que é usado:</h3>
+                        <p>Permite acesso simultâneo a dois módulos de RAM, dobrando a largura de banda entre memória e processador</p>
+                    </div>
+                    <div class="card-section">
+                        <h3>Tipo de dados:</h3>
+                        <p>Instruções de programas, dados em processamento, resultados de operações, cache write-back</p>
+                    </div>
+                    <div class="card-section">
+                        <h3>Velocidade:</h3>
+                        <p>DDR4 Dual: 25-50 GB/s | DDR5 Dual: 60-100 GB/s | 2 canais de 64 bits cada</p>
+                    </div>
+                    <div class="card-section">
+                        <h3>Conexões:</h3>
+                        <p>Controlador de memória integrado no processador, 2 canais simultâneos, Cache L3/L2/L1</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card purple">
+                <div class="card-header">
+                    <div class="icon purple">🔌</div>
+                    <h2>USB (Universal Serial Bus)</h2>
+                </div>
+                <div class="card-content">
+                    <div class="card-section">
+                        <h3>Para que é usado:</h3>
+                        <p>Barramento externo para conectar periféricos: teclados, mouses, pendrives, impressoras, câmeras</p>
+                    </div>
+                    <div class="card-section">
+                        <h3>Tipo de dados:</h3>
+                        <p>Entrada/saída de periféricos, alimentação elétrica, sinais de controle, vídeo/áudio (USB-C)</p>
+                    </div>
+                    <div class="card-section">
+                        <h3>Velocidade:</h3>
+                        <p>USB 2.0: 480 Mbps | USB 3.0: 5 Gbps | USB 3.1: 10 Gbps | USB 4.0: 40 Gbps</p>
+                    </div>
+                    <div class="card-section">
+                        <h3>Conexões:</h3>
+                        <p>Periférico, Controlador USB (chipset/PCH), Barramento DMI, Processador</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card green">
+                <div class="card-header">
+                    <div class="icon green">🌐</div>
+                    <h2>Ethernet</h2>
+                </div>
+                <div class="card-content">
+                    <div class="card-section">
+                        <h3>Para que é usado:</h3>
+                        <p>Barramento de rede local (LAN) para conectar computadores à rede e internet via cabo RJ-45</p>
+                    </div>
+                    <div class="card-section">
+                        <h3>Tipo de dados:</h3>
+                        <p>Pacotes de rede TCP/IP, dados de aplicações web, streaming de mídia, transferência de arquivos</p>
+                    </div>
+                    <div class="card-section">
+                        <h3>Velocidade:</h3>
+                        <p>Fast Ethernet: 100 Mbps | Gigabit: 1 Gbps | 2.5G/5G: 2,5-5 Gbps | 10 Gigabit: 10 Gbps</p>
+                    </div>
+                    <div class="card-section">
+                        <h3>Conexões:</h3>
+                        <p>Rede, Placa de rede (NIC), Barramento PCIe, Processador (usa DMA para RAM)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="architecture">
+            <h2>Arquitetura e Fluxo de Dados</h2>
+            
+            <div class="processor">
+                <div class="processor-icon">⚙️</div>
+                <h3>PROCESSADOR</h3>
+                <p>Unidade de Controle - ULA - Cache L1/L2/L3</p>
+            </div>
+
+            <div class="flows">
+                <div class="flow-box blue">
+                    <h3>Fluxo: Dual Channel</h3>
+                    <p>1. UC requisita dados</p>
+                    <p>2. Controlador busca em 2 canais</p>
+                    <p>3. Dados para Cache L3, L2, L1</p>
+                    <p>4. ULA processa</p>
+                    <p>5. Resultado volta para RAM</p>
+                </div>
+
+                <div class="flow-box purple">
+                    <h3>Fluxo: USB</h3>
+                    <p>1. Periférico para Controlador USB</p>
+                    <p>2. DMA/Interrupção ao processador</p>
+                    <p>3. UC coordena transferência</p>
+                    <p>4. Dados movidos para RAM</p>
+                    <p>5. Cache carrega se necessário</p>
+                    <p>6. ULA processa quando requerido</p>
+                </div>
+
+                <div class="flow-box green">
+                    <h3>Fluxo: Ethernet</h3>
+                    <p>1. Pacotes para Placa de rede (NIC)</p>
+                    <p>2. DMA transfere para RAM</p>
+                    <p>3. Interrupção ao processador</p>
+                    <p>4. UC coordena processamento</p>
+                    <p>5. Cache carrega dados</p>
+                    <p>6. ULA processa (criptografia, etc)</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="concepts">
+            <h2>Conceitos-Chave</h2>
+            <div class="concepts-grid">
+                <div class="concept-item">
+                    <h4>Unidade de Controle (UC)</h4>
+                    <p>Coordena todas as operações dos barramentos, gerencia fluxo de dados e instruções</p>
+                </div>
+                <div class="concept-item">
+                    <h4>ULA (Unidade Lógica Aritmética)</h4>
+                    <p>Processa os dados transferidos pelos barramentos quando necessário</p>
+                </div>
+                <div class="concept-item">
+                    <h4>Cache (L1/L2/L3)</h4>
+                    <p>Memória intermediária ultra-rápida que acelera acessos repetidos aos dados</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="references">
+            <h2>Referências Bibliográficas</h2>
+            
+            <div class="ref-section">
+                <h3>Dual Channel:</h3>
+                <ul>
+                    <li>CRUCIAL. O que é Memória de canal duplo? Crucial BR, 2019.</li>
+                    <li>TECNOBLOG. Dual channel ou single channel: as diferenças nos modos de comunicação da RAM. 2024.</li>
+                    <li>CANALTECH. Memória RAM: Conheça as vantagens da tecnologia dual channel. 2021.</li>
+                </ul>
+            </div>
+
+            <div class="ref-section">
+                <h3>USB (Universal Serial Bus):</h3>
+                <ul>
+                    <li>INFOWESTER. USB 3.0, USB 3.1 e USB 3.2: velocidades e diferenças.</li>
+                    <li>WIKIPEDIA. USB - Universal Serial Bus. 2025.</li>
+                    <li>CANALTECH. Qual diferença entre USB 1.1, 2.0, 3.0 e 4.0? 2022.</li>
+                    <li>UFMG. USB - Universal Serial Bus.</li>
+                </ul>
+            </div>
+
+            <div class="ref-section">
+                <h3>Ethernet:</h3>
+                <ul>
+                    <li>POLO ELETRÔNICA. O que é Barramento Ethernet?</li>
+                    <li>NORDVPN. Saiba o que é Ethernet e porque deve usar uma VPN. 2025.</li>
+                    <li>CONTROLE.NET. Ethernet: O que é, como funciona e para que serve. 2022.</li>
+                    <li>MEDIUM. Redes Ethernet. 2024.</li>
+                    <li>TECHTUDO. Fast Ethernet e Gigabit Ethernet: entenda as diferenças entre padrões.</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>Pesquisa sobre Componentes e Tipos de Barramentos</strong></p>
+            <p>Temas: Memória Dual Channel - USB - Ethernet</p>
+        </div>
+    </div>
+</body>
+</html>
